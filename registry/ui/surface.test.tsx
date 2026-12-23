@@ -53,6 +53,7 @@ describe("surface", () => {
           {
             effect: {
               getComputedTiming: () => ({ iterations: 1 }),
+              getTiming: () => ({ duration: 150, iterations: 1 }),
             },
             finished: animationFinished,
             get playState() {
@@ -104,6 +105,7 @@ describe("surface", () => {
           {
             effect: {
               getComputedTiming: () => ({ iterations: 1 }),
+              getTiming: () => ({ duration: 150, iterations: 1 }),
             },
             finished: new Promise<void>(() => {}),
             playState: "paused",

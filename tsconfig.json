@@ -5,12 +5,15 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "dist-radix"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "baseUrl": ".",
+    "types": [
+      "react-syntax-highlighter"
+    ],
     "paths": {
       "@/*": [
         "./src/*"

@@ -86,6 +86,7 @@ describe("surface drawer", () => {
           {
             effect: {
               getComputedTiming: () => ({ iterations: 1 }),
+              getTiming: () => ({ duration: 150, iterations: 1 }),
             },
             finished: animationFinished,
             get playState() {

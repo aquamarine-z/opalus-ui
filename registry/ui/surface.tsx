@@ -47,6 +47,10 @@ function useNonModalPageAccess(
 
     const ownerDocument = contentElement.ownerDocument
     const revealPage = () => {
+      if (ownerDocument.body.style.pointerEvents === "none") {
+        ownerDocument.body.style.pointerEvents = ""
+      }
+
       ownerDocument
         .querySelectorAll<HTMLElement>(
           '[data-aria-hidden="true"][aria-hidden="true"]'
@@ -70,8 +74,16 @@ function useNonModalPageAccess(
       attributes: true,
       subtree: true,
     })
+    const bodyStyleObserver = new MutationObserver(revealPage)
+    bodyStyleObserver.observe(ownerDocument.body, {
+      attributeFilter: ["style"],
+      attributes: true,
+    })
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      bodyStyleObserver.disconnect()
+    }
   }, [contentElement, enabled])
 }
 

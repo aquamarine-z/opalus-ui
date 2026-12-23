@@ -162,7 +162,10 @@ test("expands the final snap point with both close actions visible", async ({
 
   const footerClose = drawer.getByText("Close", { exact: true })
   await expect(footerClose).toBeVisible()
-  const footerBox = await footerClose.boundingBox()
-  expect(footerBox).not.toBeNull()
-  expect((footerBox?.y ?? 0) + (footerBox?.height ?? 0)).toBeLessThanOrEqual(634)
+  await expect
+    .poll(async () => {
+      const footerBox = await footerClose.boundingBox()
+      return footerBox ? footerBox.y + footerBox.height : Number.POSITIVE_INFINITY
+    })
+    .toBeLessThanOrEqual(634)
 })
